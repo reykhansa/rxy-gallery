@@ -269,7 +269,7 @@
 
       <footer>
         <span>RXY NFT Collection — by reykhansa, created November 25, 2026. · <a href="https://x.com/reykhxnsx" target="_blank" rel="noopener">X: @reykhxnsx</a></span>
-        <span class="mono">RXY #001 — #171</span>
+        <span class="mono">RXY #1 — #171</span>
       </footer>
     </div>
 
@@ -341,7 +341,7 @@
           if (special === 'fav' && !d.fav) return false;
           if (special === 'one' && !d.one) return false;
           if (b !== 'all' && d.batch !== b) return false;
-          if (q && (d.desc + ' ' + d.code + ' ' + d.batch).toLowerCase().indexOf(q) === -1) return false;
+          if (q && (d.desc + ' ' + d.code + ' ' + d.batch + ' rxy #' + d.n + ' rxy ' + d.n).toLowerCase().indexOf(q) === -1) return false;
           return true;
         });
         grid.innerHTML = '';
@@ -354,17 +354,17 @@
         visible.forEach(function (d, i) {
           var card = document.createElement('button');
           card.className = 'card';
-          card.setAttribute('aria-label', 'View details of RXY #' + pad(d.n) + ' ' + d.code);
+          card.setAttribute('aria-label', 'View details of RXY #' + d.n);
           var badges = '';
           if (d.fav) badges += '<span class="badge">★ Favorite</span>';
           if (d.one) badges += '<span class="badge one">1/1</span>';
           card.innerHTML =
-            '<span class="thumb"><img loading="lazy" src="' + d.img + '" alt="RXY NFT ' + d.code + '" />' +
-            '<span class="num">#' + pad(d.n) + '</span>' +
+            '<span class="thumb"><img loading="lazy" src="' + d.img + '" alt="RXY #' + d.n + '" />' +
+            '<span class="num">#' + d.n + '</span>' +
             (badges ? '<span class="badges">' + badges + '</span>' : '') +
             '</span>' +
-            '<span class="meta"><span class="batch">Series ' + d.batch + '</span><br />' +
-            '<span class="code">' + d.code + '</span>' +
+            '<span class="meta"><span class="batch">Series ' + d.batch + ' · ' + d.code + '</span><br />' +
+            '<span class="code">RXY #' + d.n + '</span>' +
             '<span class="desc">' + d.desc + '</span></span>';
           card.addEventListener('click', function () { openLb(i); });
           grid.appendChild(card);
@@ -404,10 +404,10 @@
       function fillLb() {
         var d = visible[cur];
         lbImg.src = d.img;
-        lbImg.alt = 'RXY NFT ' + d.code + ' — ' + d.desc;
-        lbBatch.textContent = 'Series ' + d.batch;
-        lbCode.textContent = 'RXY ' + d.code;
-        lbNum.textContent = 'Piece #' + pad(d.n) + ' of ' + DATA.length;
+        lbImg.alt = 'RXY #' + d.n + ' — ' + d.desc;
+        lbBatch.textContent = 'Series ' + d.batch + ' · ' + d.code;
+        lbCode.textContent = 'RXY #' + d.n;
+        lbNum.textContent = 'Piece #' + d.n + ' of ' + DATA.length;
         lbDesc.textContent = d.desc;
         lbDl.href = d.img;
         lbDl.setAttribute('download', 'rxy-' + pad(d.n) + '.webp');
